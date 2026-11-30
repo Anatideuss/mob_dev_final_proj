@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+
+class AjiCashPage extends StatelessWidget {
+  const AjiCashPage({super.key, required this.title, this.selectedIndex = 0});
+
+  final String title;
+  final int selectedIndex;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = Colors.blueGrey.shade300;
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: accent,
+        title: Row(
+          children: [
+            Image.asset('images/koalalogo.png', width: 35, height: 35),
+            const SizedBox(width: 8),
+            Text(title, style: const TextStyle(fontFamily: 'Montserrat', fontWeight: FontWeight.bold)),
+          ],
+        ),
+      ),
+      body: const SizedBox.expand(),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(border: Border(top: BorderSide(color: Colors.blueGrey.shade500, width: 2))),
+        child: NavigationBarTheme(
+          data: NavigationBarThemeData(
+            labelTextStyle: WidgetStatePropertyAll(TextStyle(fontFamily: 'Montserrat', color: Colors.blueGrey.shade500)),
+          ),
+          child: NavigationBar(
+            backgroundColor: Colors.black,
+            indicatorColor: Colors.blueGrey.shade100,
+            indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            selectedIndex: selectedIndex,
+            onDestinationSelected: (index) {
+              if (index == 0) Navigator.of(context).popUntil((route) => route.isFirst);
+              if (index == 1) Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const _HistoryPage()));
+              if (index == 2) Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const _ProfilePage()));
+            },
+            destinations: const [
+              NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
+              NavigationDestination(icon: Icon(Icons.history), label: 'Transaction History'),
+              NavigationDestination(icon: Icon(Icons.person_3), label: 'Profile'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HistoryPage extends StatelessWidget {
+  const _HistoryPage();
+  @override
+  Widget build(BuildContext context) => const AjiCashPage(title: 'Transaction History', selectedIndex: 1);
+}
+
+class _ProfilePage extends StatelessWidget {
+  const _ProfilePage();
+  @override
+  Widget build(BuildContext context) => const AjiCashPage(title: 'Profile', selectedIndex: 2);
+}
