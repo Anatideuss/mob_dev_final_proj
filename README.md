@@ -1,16 +1,34 @@
-# mob_dev_final_proj
+# AjiCash
 
-A new Flutter project.
+A Flutter e-wallet app prototype.
 
-## Getting Started
+## Requirements
 
-This project is a starting point for a Flutter application.
+- [Flutter SDK](https://docs.flutter.dev/get-started/install)
+- Git
+- An emulator, connected device, or browser for running the app
 
-A few resources to get you started if this is your first Flutter project:
+## Clone the project
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+After this project has been uploaded to GitHub, replace `<username>` and
+`<repository>` below with the GitHub account and repository name:
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```powershell
+git clone https://github.com/<username>/<repository>.git
+cd <repository>
+flutter pub get
+```
+
+## Run the app
+
+Run on a connected device or emulator:
+
+```powershell
+flutter run
+```
+
+Run in Chrome for browser-based debugging:
+
+```powershell
+flutter run -d chrome
+```

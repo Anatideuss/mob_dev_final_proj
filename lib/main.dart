@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dashboard_screens/borrow.dart';
 import 'dashboard_screens/send.dart';
 import 'dashboard_screens/load.dart';
@@ -10,7 +11,17 @@ import 'navbar/profile.dart';
 import 'navbar/transaction_history.dart';
 
 void main() {
-  runApp(MaterialApp(debugShowCheckedModeBanner: false, home: MyWidget()));
+  runApp(
+    ScreenUtilInit(
+      designSize: const Size(390, 844),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return MaterialApp(debugShowCheckedModeBanner: false, home: child);
+      },
+      child: const MyWidget(),
+    ),
+  );
 }
 
 class MyWidget extends StatefulWidget {
@@ -29,6 +40,48 @@ class _MyWidgetState extends State<MyWidget> {
     'Leave me a Loan': 0,
   };
 
+  void _openPage(Widget page) {
+    Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+  }
+
+  Widget _actionButton({
+    required IconData icon,
+    required String label,
+    required VoidCallback onPressed,
+  }) {
+    return SizedBox(
+      height: 104.h,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          foregroundColor: Colors.blueGrey.shade300,
+          shadowColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+            side: BorderSide(color: Colors.blueGrey.shade300),
+          ),
+          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 10.h),
+        ),
+        onPressed: onPressed,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, size: 42.sp),
+            SizedBox(height: 5.h),
+            Text(
+              label,
+              style: TextStyle(
+                color: Colors.blueGrey.shade300,
+                fontFamily: 'Montserrat',
+                fontSize: 13.sp,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,419 +89,204 @@ class _MyWidgetState extends State<MyWidget> {
       appBar: AppBar(
         title: Row(
           children: [
-            Image.asset('images/koalalogo.png', width: 35, height: 35),
-            SizedBox(width: 5),
+            Image.asset('images/koalalogo.png', width: 35.w, height: 35.w),
+            SizedBox(width: 5.w),
             Text(
               'AjiCash',
               style: TextStyle(
                 fontFamily: 'Montserrat',
                 fontWeight: FontWeight.bold,
+                fontSize: 20.sp,
               ),
             ),
           ],
         ),
-
         backgroundColor: Colors.blueGrey.shade300,
       ),
       body: Padding(
-        padding: EdgeInsets.all(15),
-
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+        padding: EdgeInsets.fromLTRB(15.w, 15.h, 15.w, 8.h),
+        child: ListView(
+          physics: const BouncingScrollPhysics(),
           children: [
             Container(
               width: double.infinity,
-              height: 150,
+              constraints: BoxConstraints(minHeight: 150.h),
               decoration: BoxDecoration(
                 color: Colors.blueGrey.shade500,
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(15.r),
               ),
-              child: Padding(
-                padding: EdgeInsets.all(15),
-                child: Row(
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Your AjiCash Balance:',
-                          style: TextStyle(
-                            fontFamily: 'Montserrat',
-                            fontSize: 30,
-                          ),
+              padding: EdgeInsets.all(15.r),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final balanceText = Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Your AjiCash Balance:',
+                        style: TextStyle(
+                          fontFamily: 'Montserrat',
+                          fontSize: 16.sp,
                         ),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        '\$${_balance.toStringAsFixed(2)}',
+                        style: TextStyle(
+                          fontSize: 34.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  );
+                  final depositButton = SizedBox(
+                    height: 50.h,
+                    child: ElevatedButton(
+                      onPressed: () => _openPage(const Deposit()),
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          side: BorderSide(
+                            color: Colors.blueGrey.shade800,
+                            width: 2.w,
+                          ),
+                          borderRadius: BorderRadius.circular(12.r),
+                        ),
+                        backgroundColor: Colors.blueGrey.shade600,
+                        padding: EdgeInsets.symmetric(horizontal: 18.w),
+                      ),
+                      child: Text(
+                        'Deposit',
+                        style: TextStyle(
+                          color: Colors.blueGrey.shade200,
+                          fontFamily: 'Montserrat',
+                          fontSize: 18.sp,
+                        ),
+                      ),
+                    ),
+                  );
 
-                        Text(
-                          "\$${_balance.toStringAsFixed(2)}",
-                          style: TextStyle(
-                            fontSize: 50,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(width: 860),
-                    SizedBox(
-                      width: 235,
-                      height: 60,
-                      child: ElevatedButton(
-                        onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const Deposit())),
-                        style: ElevatedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            side: BorderSide(
-                              color: Colors.blueGrey.shade800,
-                              width: 2,
-                            ),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          backgroundColor: Colors.blueGrey.shade600,
-                        ),
-                        child: Text(
-                          'Deposit',
-                          style: TextStyle(
-                            color: Colors.blueGrey.shade200,
-                            fontFamily: 'Montserrat',
-                            fontSize: 30,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            SizedBox(height: 20),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.all(5),
-                physics: BouncingScrollPhysics(
-                  decelerationRate: ScrollDecelerationRate.normal,
-                ),
-                child: Column(
-                  children: [
-                    Center(
-                      child: SizedBox(
-                        width: 700,
-                        child: Column(
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: SizedBox(
-                                    height: 120,
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.transparent,
-                                        shadowColor: Colors.transparent,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                          side: BorderSide(
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                        ),
-                                      ),
-                                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const Send())),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.send,
-                                            size: 55,
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                          SizedBox(height: 5),
-                                          Text(
-                                            'Send',
-                                            style: TextStyle(
-                                              color: Colors.blueGrey.shade300,
-                                              fontFamily: 'Montserrat',
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(width: 170),
-                                Expanded(
-                                  child: SizedBox(
-                                    height: 120,
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.transparent,
-                                        shadowColor: Colors.transparent,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                          side: BorderSide(
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                        ),
-                                      ),
-                                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const Load())),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.phone_android,
-                                            size: 55,
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                          SizedBox(height: 5),
-                                          Text(
-                                            'Load',
-                                            style: TextStyle(
-                                              color: Colors.blueGrey.shade300,
-                                              fontFamily: 'Montserrat',
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(width: 170),
-                                Expanded(
-                                  child: SizedBox(
-                                    height: 120,
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.transparent,
-                                        shadowColor: Colors.transparent,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                          side: BorderSide(
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                        ),
-                                      ),
-                                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const Transfer())),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.swap_horiz,
-                                            size: 55,
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                          SizedBox(height: 5),
-                                          Text(
-                                            'Transfer',
-                                            style: TextStyle(
-                                              color: Colors.blueGrey.shade300,
-                                              fontFamily: 'Montserrat',
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 60),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: SizedBox(
-                                    height: 120,
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.transparent,
-                                        shadowColor: Colors.transparent,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                          side: BorderSide(
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                        ),
-                                      ),
-                                      onPressed: () {
-                                        Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => Borrow(
-                                              borrowedByProvider: _borrowedByProvider,
-                                              onLoanConfirmed: (provider, amount) {
-                                                setState(() {
-                                                  _balance += amount;
-                                                  _borrowedByProvider[provider] =
-                                                      (_borrowedByProvider[provider] ?? 0) + amount;
-                                                });
-                                              },
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.account_balance,
-                                            size: 55,
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                          SizedBox(height: 5),
-                                          Text(
-                                            'Borrow',
-                                            style: TextStyle(
-                                              color: Colors.blueGrey.shade300,
-                                              fontFamily: 'Montserrat',
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(width: 170),
-                                Expanded(
-                                  child: SizedBox(
-                                    height: 120,
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.transparent,
-                                        shadowColor: Colors.transparent,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                          side: BorderSide(
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                        ),
-                                      ),
-                                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AjInvest())),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.trending_up,
-                                            size: 55,
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                          SizedBox(height: 5),
-                                          Text(
-                                            'AjInvest',
-                                            style: TextStyle(
-                                              color: Colors.blueGrey.shade300,
-                                              fontFamily: 'Montserrat',
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(width: 170),
-                                Expanded(
-                                  child: SizedBox(
-                                    height: 120,
-                                    child: ElevatedButton(
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Colors.transparent,
-                                        shadowColor: Colors.transparent,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                          side: BorderSide(
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                        ),
-                                      ),
-                                      onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const Rewards())),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(
-                                            Icons.card_giftcard,
-                                            size: 55,
-                                            color: Colors.blueGrey.shade300,
-                                          ),
-                                          SizedBox(height: 5),
-                                          Text(
-                                            'Rewards',
-                                            style: TextStyle(
-                                              color: Colors.blueGrey.shade300,
-                                              fontFamily: 'Montserrat',
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 120),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
+                  if (constraints.maxWidth < 520) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Container(
-                          width: 900,
-                          height: 450,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: Colors.blueGrey.shade300,
-                              width: 3,
-                            ),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.all(10),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  'About',
-                                  style: TextStyle(
-                                    fontSize: 35,
-                                    fontFamily: 'Montserrat',
-                                    color: Colors.blueGrey.shade300,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                                SizedBox(height: 13),
-                                Text(
-                                  'AjiCash is a convenient e-wallet designed to make everyday money tasks '
-                                  'simple and accessible. Check your balance, send money to others, transfer '
-                                  'funds, and buy mobile load from one dashboard. You can also explore '
-                                  'borrowing options, investment features, and rewards. AjiCash helps you keep '
-                                  'track of your money and access useful financial services in one place.',
-                                  style: TextStyle(
-                                    fontSize: 28,
-                                    color: Colors.blueGrey.shade300,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: 100),
-                        Image.asset(
-                          'images/koala.png',
-                          width: 350,
-                          height: 350,
-                        ),
+                        balanceText,
+                        SizedBox(height: 12.h),
+                        depositButton,
                       ],
-                    ),
-                  ],
-                ),
+                    );
+                  }
+                  return Row(
+                    children: [
+                      Expanded(child: balanceText),
+                      SizedBox(width: 20.w),
+                      SizedBox(width: 160.w, child: depositButton),
+                    ],
+                  );
+                },
               ),
             ),
+            SizedBox(height: 20.h),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final columns = constraints.maxWidth >= 700 ? 3 : 2;
+                return GridView.count(
+                  crossAxisCount: columns,
+                  mainAxisSpacing: 12.h,
+                  crossAxisSpacing: 12.w,
+                  childAspectRatio: columns == 3 ? 1.8 : 1.45,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    _actionButton(
+                      icon: Icons.send,
+                      label: 'Send',
+                      onPressed: () => _openPage(const Send()),
+                    ),
+                    _actionButton(
+                      icon: Icons.phone_android,
+                      label: 'Load',
+                      onPressed: () => _openPage(const Load()),
+                    ),
+                    _actionButton(
+                      icon: Icons.swap_horiz,
+                      label: 'Transfer',
+                      onPressed: () => _openPage(const Transfer()),
+                    ),
+                    _actionButton(
+                      icon: Icons.account_balance,
+                      label: 'Borrow',
+                      onPressed: () {
+                        _openPage(
+                          Borrow(
+                            borrowedByProvider: _borrowedByProvider,
+                            onLoanConfirmed: (provider, amount) {
+                              setState(() {
+                                _balance += amount;
+                                _borrowedByProvider[provider] =
+                                    (_borrowedByProvider[provider] ?? 0) +
+                                    amount;
+                              });
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                    _actionButton(
+                      icon: Icons.trending_up,
+                      label: 'AjInvest',
+                      onPressed: () => _openPage(const AjInvest()),
+                    ),
+                    _actionButton(
+                      icon: Icons.card_giftcard,
+                      label: 'Rewards',
+                      onPressed: () => _openPage(const Rewards()),
+                    ),
+                  ],
+                );
+              },
+            ),
+            SizedBox(height: 28.h),
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(20.r),
+                border: Border.all(color: Colors.blueGrey.shade300, width: 2.w),
+              ),
+              padding: EdgeInsets.all(18.r),
+              child: Column(
+                children: [
+                  Text(
+                    'About',
+                    style: TextStyle(
+                      fontSize: 24.sp,
+                      fontFamily: 'Montserrat',
+                      color: Colors.blueGrey.shade300,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: 12.h),
+                  Text(
+                    'AjiCash is a convenient e-wallet designed to make everyday money tasks '
+                    'simple and accessible. Check your balance, send money to others, transfer '
+                    'funds, and buy mobile load from one dashboard. You can also explore '
+                    'borrowing options, investment features, and rewards.',
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      height: 1.4,
+                      color: Colors.blueGrey.shade300,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: 14.h),
+                  Image.asset(
+                    'images/koala.png',
+                    width: 150.w,
+                    height: 150.w,
+                    fit: BoxFit.contain,
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(height: 12.h),
           ],
         ),
       ),
@@ -477,9 +315,17 @@ class _MyWidgetState extends State<MyWidget> {
             selectedIndex: _selectedIndex,
             onDestinationSelected: (index) {
               if (index == 1) {
-                Navigator.push(context, MaterialPageRoute(builder: (_) => const TransactionHistory()));
+                setState(() => _selectedIndex = 1);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const TransactionHistory()),
+                );
               } else if (index == 2) {
-                Navigator.push(context, MaterialPageRoute(builder: (_) => const Profile()));
+                setState(() => _selectedIndex = 2);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const Profile()),
+                );
               } else {
                 setState(() => _selectedIndex = 0);
               }
