@@ -2,10 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AjiCashPage extends StatelessWidget {
-  const AjiCashPage({super.key, required this.title, this.selectedIndex = 0});
+  const AjiCashPage({
+    super.key,
+    required this.title,
+    this.selectedIndex = 0,
+    this.body,
+  });
 
   final String title;
   final int selectedIndex;
+  final Widget? body;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +35,7 @@ class AjiCashPage extends StatelessWidget {
           ],
         ),
       ),
-      body: const SizedBox.expand(),
+      body: body ?? const SizedBox.expand(),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           border: Border(
