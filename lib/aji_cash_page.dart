@@ -73,7 +73,7 @@ class AjiCashPage extends StatelessWidget {
               NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
               NavigationDestination(
                 icon: Icon(Icons.history),
-                label: 'Transaction History',
+                label: 'Transaction',
               ),
               NavigationDestination(
                 icon: Icon(Icons.person_3),
@@ -91,7 +91,7 @@ class _HistoryPage extends StatelessWidget {
   const _HistoryPage();
   @override
   Widget build(BuildContext context) =>
-      const AjiCashPage(title: 'Transaction History', selectedIndex: 1);
+      const AjiCashPage(title: 'Transaction', selectedIndex: 1);
 }
 
 class _ProfilePage extends StatelessWidget {

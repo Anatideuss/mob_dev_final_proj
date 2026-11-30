@@ -17,7 +17,14 @@ void main() {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return MaterialApp(debugShowCheckedModeBanner: false, home: child);
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            canvasColor: Colors.black,
+            scaffoldBackgroundColor: Colors.black,
+          ),
+          home: child,
+        );
       },
       child: const MyWidget(),
     ),
@@ -334,7 +341,7 @@ class _MyWidgetState extends State<MyWidget> {
               NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
               NavigationDestination(
                 icon: Icon(Icons.history),
-                label: 'Transaction History',
+                label: 'Transaction',
               ),
               NavigationDestination(
                 icon: Icon(Icons.person_3),
