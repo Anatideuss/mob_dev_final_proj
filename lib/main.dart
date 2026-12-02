@@ -9,6 +9,7 @@ import 'dashboard_screens/rewards.dart';
 import 'dashboard_screens/deposit.dart';
 import 'navbar/profile.dart';
 import 'navbar/transaction_history.dart';
+import 'controller/account_handler.dart';
 
 void main() {
   runApp(
@@ -40,15 +41,19 @@ class MyWidget extends StatefulWidget {
 
 class _MyWidgetState extends State<MyWidget> {
   int _selectedIndex = 0;
-  double _balance = 0;
+  final _accountHandler = AccountHandler();
   final Map<String, double> _borrowedByProvider = {
     'AjiLoan': 0,
     'LoanCheetah': 0,
     'Leave me a Loan': 0,
   };
 
-  void _openPage(Widget page) {
-    Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+  Future<void> _openPage(Widget page) async {
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute<void>(builder: (_) => page),
+    );
+    if (mounted) setState(() {});
   }
 
   Widget _actionButton({
@@ -138,7 +143,7 @@ class _MyWidgetState extends State<MyWidget> {
                       ),
                       SizedBox(height: 4.h),
                       Text(
-                        '\$${_balance.toStringAsFixed(2)}',
+                        '\$${_accountHandler.accountBalance.toStringAsFixed(2)}',
                         style: TextStyle(
                           fontSize: 34.sp,
                           fontWeight: FontWeight.bold,
@@ -228,7 +233,9 @@ class _MyWidgetState extends State<MyWidget> {
                             borrowedByProvider: _borrowedByProvider,
                             onLoanConfirmed: (provider, amount) {
                               setState(() {
-                                _balance += amount;
+                                _accountHandler.updateAccountBalance(
+                                  _accountHandler.accountBalance + amount,
+                                );
                                 _borrowedByProvider[provider] =
                                     (_borrowedByProvider[provider] ?? 0) +
                                     amount;
@@ -321,20 +328,18 @@ class _MyWidgetState extends State<MyWidget> {
             ),
             selectedIndex: _selectedIndex,
             onDestinationSelected: (index) {
-              if (index == 1) {
-                setState(() => _selectedIndex = 1);
+              if (index == 0) {
+                setState(() => _selectedIndex = 0);
+              } else if (index == 1) {
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const TransactionHistory()),
                 );
               } else if (index == 2) {
-                setState(() => _selectedIndex = 2);
                 Navigator.push(
                   context,
                   MaterialPageRoute(builder: (_) => const Profile()),
                 );
-              } else {
-                setState(() => _selectedIndex = 0);
               }
             },
             destinations: [
