@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../controller/account_handler.dart';
+
 class Borrow extends StatefulWidget {
   const Borrow({
     super.key,
@@ -18,8 +20,10 @@ class Borrow extends StatefulWidget {
 class _BorrowState extends State<Borrow> {
   final _emailController = TextEditingController();
   final _amountController = TextEditingController();
+  bool _confirming = false;
 
   void _confirmLoan(BuildContext dialogContext, String provider) {
+    if (_confirming) return;
     final email = _emailController.text.trim();
     final amountText = _amountController.text.trim().replaceAll(',', '');
     final amount = double.tryParse(amountText);
@@ -32,8 +36,10 @@ class _BorrowState extends State<Borrow> {
     String? error;
     if (!validGmail) {
       error = 'Enter a valid Gmail address.';
-    } else if (amount == null || amount <= 0) {
+    } else if (amount == null || !amount.isFinite || amount <= 0) {
       error = 'Enter a valid amount greater than 0.';
+    } else if (!(AccountHandler().accountBalance + amount).isFinite) {
+      error = 'The resulting balance must be finite.';
     } else if (amount > remainingLimit) {
       error =
           'This provider has only ${remainingLimit.toStringAsFixed(2)} remaining.';
@@ -47,6 +53,7 @@ class _BorrowState extends State<Borrow> {
       return;
     }
 
+    _confirming = true;
     widget.onLoanConfirmed?.call(provider, amount!);
     Navigator.pop(dialogContext);
     messenger
@@ -70,6 +77,7 @@ class _BorrowState extends State<Borrow> {
     _emailController.clear();
     _amountController.clear();
 
+    _confirming = false;
     await showDialog<void>(
       context: context,
       barrierDismissible: true,
