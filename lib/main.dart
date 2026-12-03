@@ -236,6 +236,9 @@ class _MyWidgetState extends State<MyWidget> {
                                 _accountHandler.updateAccountBalance(
                                   _accountHandler.accountBalance + amount,
                                 );
+                                _accountHandler.transactionHistory(
+                                  'Borrowed \$${amount.toStringAsFixed(2)} from $provider',
+                                );
                                 _borrowedByProvider[provider] =
                                     (_borrowedByProvider[provider] ?? 0) +
                                     amount;
