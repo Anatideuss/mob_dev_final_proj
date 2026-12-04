@@ -315,9 +315,8 @@ class _LoadState extends State<Load> {
                     SizedBox(height: 14.h),
                     Text(
                       hasBalance
-                          ? 'Demo only — the account balance and history will '
-                              'be updated; no real load will be purchased.'
-                          : 'Add funds to the demo account before buying load.',
+                          ? 'Account Balance and transaction history will be updated.'
+                          : 'Add funds to the account before buying load.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: Colors.blueGrey.shade500,
